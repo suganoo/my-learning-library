@@ -3,9 +3,9 @@
 AIインフラエンジニア向けの学習で紹介されたリンクを、後から見返してそのまま学習に使える形に整理した資料集です。
 単なるリンク集ではなく、各リンクに「学べること」「読む価値・目的」「優先度」を付けています。
 
-- 収録数: 19件（2026-11-25に11件、2026-11-26に6件、2026-12-08に1件、2026-12-09に1件を追加。ほかに既存項目へ統合したURLが1件）
-- URL確認日: 2026-11-25（11件）/ 2026-11-26（追加7件）/ 2026-12-08（追加1件）/ 2026-12-09（追加1件）— いずれも実際にアクセスしてタイトルと内容を確認済み
-- 出典の会話: サイドチャット「AIインフラエンジニア向け GPUサーバー 学習計画」（2026-11-20 / 2026-11-22紹介分）+ 2026-11-26・2026-12-08・2026-12-09にユーザーが直接指定したリンク
+- 収録数: 29件（2026-11-25に11件、2026-11-26に6件、2026-12-08に1件、2026-12-09に11件を追加。ほかに既存項目へ統合したURLが1件）
+- URL確認日: 2026-11-25（11件）/ 2026-11-26（追加7件）/ 2026-12-08（追加1件）/ 2026-12-09（追加11件）— いずれも実際にアクセスしてタイトルと内容を確認済み
+- 出典の会話: サイドチャット「AIインフラエンジニア向け GPUサーバー 学習計画」（2026-11-20 / 2026-11-22紹介分）+ 2026-11-26・2026-12-08・2026-12-09にユーザーが直接指定したリンク（2026-12-09分には Xの投稿 @Jerry_fsy 経由のAnthropic技術ブログ10件を含む）
 - 重複チェック: 初回追加時点でこのリポジトリには README.md のみで重複なし。2026-11-26追加分では、vLLM Quickstart の stable版（Online Serving節）が既存項目と同ページだったため、新規項目にせず既存項目へURLを統合した
 
 ## 優先度の凡例
@@ -215,6 +215,98 @@ AIインフラエンジニア向けの学習で紹介されたリンクを、後
 - 学べること: Agent harness（LLMをループで呼び、ツール実行や次の行動をLLMに決めさせる「LLMを包むコード」）の設計パターン。リクエスト→応答→ツールコールのループ追跡、コーディングエージェントとカスタマーサポートエージェントの違い（主に指示とツール）、オープンソースの OpenWorker Harness SDK を使ったファイル整理エージェントの構築、ツールコールへのガードレール（APIキーをLLMに渡さない、機密ファイルの移動は承認制）、ユーザーの好みを覚えるメモリとコンテキスト圧縮（context compaction）、ガイド付きの Practice Build
 - 読む価値・目的: このリンク集では初めての「LLMの利用側（エージェント開発）」の資料。推論基盤を運用する側から見ると、エージェントがなぜ長いコンテキストと大量のツールコールを生むのか（KV Cache Deep Dive の Coding Agent の話と対になる）を理解する材料になる。NCA-AMADの Agentic AI 分野とも対応する
 - 優先度: **中**
+
+以下10件は、Xの投稿（Jerry Fang @Jerry_fsy、2026-12-08）「Anthropic技術ブログのおすすめ10篇」経由で2026-12-09に追加したもの。投稿内の分類（AI Agent向け5件／Agent Infra向け5件）の順で並べています。
+
+### Building effective AI agents（Anthropic、2026-12-09追加）
+
+- URL: https://www.anthropic.com/research/building-effective-agents
+- 種別: 技術ブログ（英語、Anthropic Engineering）
+- 学べること: Workflow（決められたコードパスでLLMとツールを編成）と Agent（LLM自身が手順とツール使用を動的に決める）の区別、過度な設計を避け単純な構成から始める原則、5つのWorkflowパターン（Prompt chaining、Routing、Parallelization、Orchestrator-workers、Evaluator-optimizer）とそれぞれの適用場面
+- 読む価値・目的: エージェント設計の第一原理を押さえる出発点。以後の9件すべての土台になる
+- 優先度: **高**
+- 備考: 投稿内分類は「AI Agent向け」。ページ冒頭に、ツール事情は2024年12月時点から変わっており現行の考え方は Managed Agents 側を参照、との注記あり
+
+### Effective context engineering for AI agents（Anthropic、2026-12-09追加）
+
+- URL: https://www.anthropic.com/research/effective-context-engineering-for-ai-agents
+- 種別: 技術ブログ（英語、Anthropic Engineering）
+- 学べること: プロンプトエンジニアリングの次段階としての「コンテキストエンジニアリング」。Context Rot（コンテキスト腐化）と注意予算（attention budget）の考え方、Just-in-Time（必要なときに必要な情報だけを取りに行く検索）、Compaction（圧縮）、構造化ノート、サブエージェントによるコンテキスト分離など、長時間タスク向けの実践策
+- 読む価値・目的: エージェントがトークンをどう消費するかの仕組みの理解は、推論基盤側のKVキャッシュやコンテキスト長の設計と直結する
+- 優先度: **高**
+- 備考: 投稿内分類は「AI Agent向け」
+
+### Writing effective tools for AI agents（Anthropic、2026-12-09追加）
+
+- URL: https://www.anthropic.com/research/writing-tools-for-agents
+- 種別: 技術ブログ（英語、Anthropic Engineering）
+- 学べること: エージェント向けツールの設計論。人間向けAPIではなくモデル視点で設計すること、ツールの統合と絞り込み、名前空間による境界付け、高信噪比の返り値とエラー情報、トークン効率の最適化、評価（eval）でツールを改善する回し方
+- 読む価値・目的: ツールの設計品質がエージェントの成功率とトークンコストを決める、という実務の勘所を学ぶ
+- 優先度: **中**
+- 備考: 投稿内分類は「AI Agent向け」
+
+### How we built our multi-agent research system（Anthropic、2026-12-09追加）
+
+- URL: https://www.anthropic.com/research/multi-agent-research-system
+- 種別: 技術ブログ（英語、Anthropic Engineering）
+- 学べること: 本番のマルチエージェントResearch機能の復盤。Orchestrator-Worker 構成での分担、並列サブエージェントが単一コンテキストの限界をどう超えるか、性能の分散の大部分をトークン使用量が説明すること、マルチエージェントはチャットの約15倍のトークンを消費するというコスト面の実測
+- 読む価値・目的: 生産級マルチエージェントの「完成度・効率・コスト」のトレードオフを実例で学ぶ。トークン消費の桁感は推論基盤の容量設計にも効く
+- 優先度: **中**
+- 備考: 投稿内分類は「AI Agent向け」
+
+### The components of agent memory（Anthropic、2026-12-09追加）
+
+- URL: https://www.anthropic.com/research/components-of-agent-memory
+- 種別: 技術ブログ（英語、Anthropic Engineering）
+- 学べること: セッションをまたぐエージェント長期記憶の構成要素。重みの微調整やセッション内圧縮と区別した上での記憶の定義、Transcripts／Notes／Representations／Injected Context の層構造、「全量記録より選択的記憶が勝る」ことの CL-Bench と Pokémon の実験、オフラインで記憶を整合する Dreaming の仕組み
+- 読む価値・目的: 上の DeepLearning.AI コースで扱う「エージェントのメモリ」を、Anthropic側の実装と考え方で深掘りする
+- 優先度: **中**
+- 備考: 投稿内分類は「AI Agent向け」
+
+### Scaling Managed Agents: Decoupling the brain from the hands（Anthropic、2026-12-09追加）
+
+- URL: https://www.anthropic.com/research/managed-agents
+- 種別: 技術ブログ（英語、Anthropic Engineering、2026-04-08公開）
+- 学べること: マネージド型エージェント基盤のアーキテクチャ。「脳（モデルの推論と編成）」と「手（サンドボックスやツールなどの実行環境）」と「セッション（イベントログ）」を安定したインターフェースで分離する設計、コンテナを pet ではなく cattle として扱う考え方、認証情報をサンドボックスに渡さないセキュリティ境界、Session ≠ Context Window という原則、分離による TTFT の改善（p50で約60%、p95で90%超の削減）
+- 読む価値・目的: Agent Infra の設計原則そのもの。Kubernetes的な「宣言と分離、使い捨て可能な実行環境」の発想と通じる
+- 優先度: **高**
+- 備考: 投稿内分類は「Agent Infra向け」。ページ上のタイトルは「Scaling Managed Agents with stable interfaces」
+
+### How we contain Claude across products（Anthropic、2026-12-09追加）
+
+- URL: https://www.anthropic.com/research/how-we-contain-claude
+- 種別: 技術ブログ（英語、Anthropic Engineering、2026-05-25公開）
+- 学べること: 本番エージェントの安全な封じ込め（containment）。リスクは「失敗の起きやすさ × 被害範囲（blast radius）」で捉え、行動の監視ではなく「できること」自体を環境で制限する方針。3製品（claude.ai、Claude Code、Claude Cowork）での隔離方式の使い分け（一時コンテナ＝gVisor、OSレベルサンドボックス＝Seatbelt／bubblewrap、フルVM）、認証情報をサンドボックス内に入れない原則、ネットワーク出站の制御（egress control）、実際に起きた脱出や事故の教訓
+- 読む価値・目的: Agent Infra のセキュリティ設計の教科書級のまとめ。強いモデルほど暗黙の制限を迂回するのが上手い、という指摘は運用側の前提として重要
+- 優先度: **高**
+- 備考: 投稿内分類は「Agent Infra向け」。**URL注意**: 投稿のリンク展開先 `https://www.anthropic.com/research/how-we-contain-claude-across-products` は2026-12-09確認時点で404でした。記事自体は現行URL（この項目のURL）で公開されていることを公式検索結果から確認し、そちらで収録しています
+
+### Effective harnesses for long-running agents（Anthropic、2026-12-09追加）
+
+- URL: https://www.anthropic.com/research/effective-harnesses-for-long-running-agents
+- 種別: 技術ブログ（英語、Anthropic Engineering、2025-11-26公開）
+- 学べること: 複数のコンテキストウィンドウにまたがる長時間エージェントのハーネス設計。Initializer agent が初期環境（init.sh、JSONの機能リスト、進捗ファイル claude-progress.txt、Git履歴）を用意し、Coding agent が1機能ずつ増分に進めてクリーンな状態で引き継ぐ2役構成。Compaction だけでは足りない理由、早すぎる「完了」宣言への対策、ブラウザ自動化による end-to-end テストの組み込み
+- 読む価値・目的: 上の DeepLearning.AI の Agent Harness Engineering コースの実践編にあたる記事。ハーネス設計を本番の失敗パターンから学べる
+- 優先度: **高**
+- 備考: 投稿内分類は「Agent Infra向け」
+
+### Code execution with MCP: Building more efficient agents（Anthropic、2026-12-09追加）
+
+- URL: https://www.anthropic.com/research/code-execution-with-mcp
+- 種別: 技術ブログ（英語、Anthropic Engineering、2025-11-04公開）
+- 学べること: MCPツールを直接呼び出しではなくコードAPIとして提示し、サンドボックス内のコード実行で必要なツールだけをその都度読み込む方式。ツール定義と中間結果がコンテキストを圧迫する2つの問題への対処で、トークン使用量を150,000→2,000（98.7%削減）とした例。段階的開示（progressive disclosure）、実行環境内でのデータ絞り込み、PIIのトークン化によるプライバシー保護、状態の永続化と Skills への発展
+- 読む価値・目的: エージェントのトークンコスト（FinOps）を基盤側の工夫で下げる具体策。MCPの使い方の標準パターンとして押さえる
+- 優先度: **中**
+- 備考: 投稿内分類は「Agent Infra向け」
+
+### Demystifying evals for AI agents（Anthropic、2026-12-09追加）
+
+- URL: https://www.anthropic.com/research/demystifying-evals-for-ai-agents
+- 種別: 技術ブログ（英語、Anthropic Engineering）
+- 学べること: 非決定的なエージェント向け評価（eval）の体系。タスク／トライアル／グレーダー／トランスクリプト／アウトカム／評価ハーネスといった用語の定義、コードベース・モデルベース・人手の3種のグレーダーの使い分け、Capability eval（できることの測定）と Regression eval（劣化の検知）の区別、コーディング／会話／リサーチ／コンピュータ使用エージェント別の評価手法
+- 読む価値・目的: エージェントをプラットフォーム化する前提となる「再現可能で自動化された評価基盤」の作り方。運用側の回帰テスト基盤の考え方と通じる
+- 優先度: **中**
+- 備考: 投稿内分類は「Agent Infra向け」
 
 ---
 
